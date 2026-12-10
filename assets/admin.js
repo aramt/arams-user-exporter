@@ -6,6 +6,7 @@
     // Hide the type and filter choices while "the users ticked on the Users screen" is chosen.
     var filters = form.querySelector('.aue-filters');
     function syncScope() {
+        if (!filters) return;
         var scope = form.querySelector('input[name="scope"]:checked');
         filters.hidden = !!scope && scope.value === 'selected';
     }
@@ -27,7 +28,7 @@
     function cell(tag, text) { var el = document.createElement(tag); el.textContent = text; return el; }
     document.getElementById('aue-preview').addEventListener('click', function () {
         var data = new FormData(form);
-        data.set('action', 'aue_preview');
+        data.set('action', window.aueAdmin.action);
         data.set('nonce', window.aueAdmin.nonce);
         data.delete('_wpnonce');
         countEl.textContent = t.loading;
@@ -44,13 +45,17 @@
                 var body = document.createElement('tbody');
                 d.rows.forEach(function (row) {
                     var tr = document.createElement('tr');
-                    var name = document.createElement('td');
-                    var a = cell('a', row.name || '—');
-                    a.href = row.link;
-                    name.appendChild(a);
-                    tr.appendChild(name);
-                    tr.appendChild(cell('td', row.email));
-                    tr.appendChild(cell('td', row.roles));
+                    row.cells.forEach(function (text, i) {
+                        var td = document.createElement('td');
+                        if (i === 0) {
+                            var a = cell('a', text || '—');
+                            a.href = row.link;
+                            td.appendChild(a);
+                        } else {
+                            td.textContent = text;
+                        }
+                        tr.appendChild(td);
+                    });
                     body.appendChild(tr);
                 });
                 table.appendChild(body);

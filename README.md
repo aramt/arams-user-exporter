@@ -1,6 +1,6 @@
 # Aram's User Exporter
 
-A small WordPress plugin to export users to a CSV file. You pick which users and which fields. It works with or without WooCommerce. When WooCommerce is active, you also get billing and shipping addresses and order stats.
+A small WordPress plugin to export users, and WooCommerce orders, to a CSV file. You pick which ones and which fields. It works with or without WooCommerce. When WooCommerce is active, you also get billing and shipping addresses and order stats.
 
 ## Features
 
@@ -19,6 +19,22 @@ A small WordPress plugin to export users to a CSV file. You pick which users and
   - UTF-8 with a byte order mark, so accents show correctly.
   - Cells that could run as spreadsheet formulas are escaped (CSV injection). Numbers and phone numbers are left alone.
 - **Handles large sites**: users are read in batches of 500 and streamed to the file.
+
+## Orders export (WooCommerce)
+
+**WooCommerce → Export orders** gives one CSV row per order.
+
+- **Pick the orders** by date range, status (Processing and Completed, the paid orders, are ticked by default) and customer type (account roles, or Guest). **Preview** shows the count and the first 20.
+- **Pick the fields**:
+  - Order: number, order date, paid date, status, payment method, coupons
+  - Customer: name, company, email, phone, customer type, user ID
+  - Products: SKUs and product names with quantities, all in one cell (e.g. `ABC-60 × 2, ABC-300 × 1`), and the item count
+  - Amounts: product subtotal, discount, shipping, tax on products, tax on shipping, sales tax, order total, refunded
+  - Sales tax by rate: one column per tax rate the shop has charged (e.g. state and county), handy for tax reconciliation
+  - Shipping and billing address. Orders with no shipping address show the billing address under Shipping, as WooCommerce does for tax.
+- One row per order means the money columns add up correctly in a spreadsheet.
+- "Customer type" is the account's roles at export time, not when the order was placed.
+- Needs the `edit_shop_orders` capability (admins and shop managers); filter `aue_orders_capability` to change it.
 
 ## Install
 
@@ -56,6 +72,11 @@ add_filter('aue_capability', fn() => 'manage_options');
 | `aue_field_value` | A single cell's value: `($value, WP_User $user, $field)` |
 | `aue_user_query_args` | The `WP_User_Query` arguments: `($args, $request)` |
 | `aue_filename` | The download's file name |
+| `aue_orders_capability` | Capability needed to export orders (default `edit_shop_orders`) |
+| `aue_order_field_groups` | The order field groups and fields offered |
+| `aue_order_field_value` | A single order cell: `($value, WC_Order $order, $field)` |
+| `aue_order_query_args` | The `wc_get_orders()` arguments: `($args, $request)` |
+| `aue_orders_filename` | The orders download's file name |
 
 ## Privacy
 
