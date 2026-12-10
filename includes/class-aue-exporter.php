@@ -14,7 +14,8 @@ class AUE_Exporter {
     }
 
     public static function selection(): array {
-        return array_map('intval', (array) get_transient(self::selection_key()));
+        $ids = get_transient(self::selection_key());
+        return is_array($ids) ? array_values(array_filter(array_map('intval', $ids))) : [];
     }
 
     /**
