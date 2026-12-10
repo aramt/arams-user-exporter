@@ -28,6 +28,16 @@ A small WordPress plugin to export users to a CSV file. You pick which users and
 
 Requires WordPress 6.0+ and PHP 7.4+.
 
+## Updates
+
+The plugin updates itself from this repo's GitHub releases. When a newer release is published, **Plugins** shows the usual "update available" notice and you can update with one click. It checks every 6 hours, and **Dashboard → Updates → Check again** checks straight away.
+
+To publish an update:
+
+1. Bump the version in the plugin header and `AUE_VERSION` in `arams-user-exporter.php`, then push.
+2. Build the zip: `git archive --format=zip --prefix=arams-user-exporter/ -o arams-user-exporter.zip HEAD`
+3. Create a GitHub release tagged `vX.Y.Z` and attach `arams-user-exporter.zip`. The release notes become the changelog in WordPress's "View details" popup.
+
 ## Who can export
 
 Anyone with the `list_users` capability (administrators, and WooCommerce shop managers). To change that:
