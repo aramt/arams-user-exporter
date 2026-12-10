@@ -72,12 +72,13 @@ class AUE_Admin {
             delete_transient(AUE_Exporter::selection_key());
         }
         $selection = AUE_Exporter::selection();
-        $scope     = sanitize_key($_GET['scope'] ?? ($selection ? 'selected' : 'all'));
-        if ($scope === 'selected' && !$selection) $scope = 'all';
+        $scope     = $selection && sanitize_key($_GET['scope'] ?? 'selected') === 'selected' ? 'selected' : 'filtered';
 
         $saved  = get_user_meta(get_current_user_id(), 'aue_fields', true);
         $chosen = is_array($saved) && $saved ? $saved : AUE_Fields::defaults();
         $counts = count_users()['avail_roles'] ?? [];
+        $roles  = array_map('translate_user_role', wp_roles()->get_names());
+        asort($roles, SORT_NATURAL | SORT_FLAG_CASE);
         ?>
         <div class="wrap aue">
             <h1><?php esc_html_e('Export users to CSV', 'arams-user-exporter'); ?></h1>
@@ -92,31 +93,25 @@ class AUE_Admin {
 
                 <div class="aue-card">
                     <h2><?php esc_html_e('1. Which users', 'arams-user-exporter'); ?></h2>
-                    <p class="aue-scopes">
-                        <label><input type="radio" name="scope" value="all" <?php checked($scope, 'all'); ?>> <?php esc_html_e('All users', 'arams-user-exporter'); ?></label>
-                        <label><input type="radio" name="scope" value="filtered" <?php checked($scope, 'filtered'); ?>> <?php esc_html_e('Users matching filters', 'arams-user-exporter'); ?></label>
-                        <?php if ($selection) : ?>
+                    <?php if ($selection) : ?>
+                        <p class="aue-scopes">
+                            <label><input type="radio" name="scope" value="filtered" <?php checked($scope, 'filtered'); ?>> <?php esc_html_e('By user type and the filters below', 'arams-user-exporter'); ?></label>
                             <label><input type="radio" name="scope" value="selected" <?php checked($scope, 'selected'); ?>>
                                 <?php echo esc_html(sprintf(_n('The %d user ticked on the Users screen', 'The %d users ticked on the Users screen', count($selection), 'arams-user-exporter'), count($selection))); ?></label>
                             <a href="<?php echo esc_url(wp_nonce_url(self::url(['clear_selection' => 1]), 'aue_clear')); ?>"><?php esc_html_e('Clear', 'arams-user-exporter'); ?></a>
-                        <?php endif; ?>
-                    </p>
-                    <?php if (!$selection) : ?>
-                        <p class="description"><?php printf(
-                            /* translators: %s: link to the Users screen */
-                            esc_html__('To pick users one by one, tick them on the %s screen and choose "Export to CSV" from Bulk actions.', 'arams-user-exporter'),
-                            '<a href="' . esc_url(admin_url('users.php')) . '">' . esc_html__('Users', 'arams-user-exporter') . '</a>'
-                        ); ?></p>
+                        </p>
+                    <?php else : ?>
+                        <input type="hidden" name="scope" value="filtered">
                     <?php endif; ?>
 
-                    <div class="aue-filters" data-scope="filtered">
+                    <div class="aue-filters">
                         <div class="aue-filter">
-                            <strong><?php esc_html_e('Roles', 'arams-user-exporter'); ?></strong>
-                            <span class="description"><?php esc_html_e('none ticked = any role', 'arams-user-exporter'); ?></span>
+                            <strong><?php esc_html_e('User types', 'arams-user-exporter'); ?></strong>
+                            <span class="description"><?php esc_html_e('Tick the types to include. None ticked = all users.', 'arams-user-exporter'); ?></span>
                             <div class="aue-roles">
-                                <?php foreach (wp_roles()->get_names() as $role => $name) : ?>
-                                    <label><input type="checkbox" name="roles[]" value="<?php echo esc_attr($role); ?>">
-                                        <?php echo esc_html(translate_user_role($name)); ?> <span class="count">(<?php echo (int) ($counts[$role] ?? 0); ?>)</span></label>
+                                <?php foreach ($roles as $role => $name) : $n = (int) ($counts[$role] ?? 0); ?>
+                                    <label class="<?php echo $n ? '' : 'aue-empty'; ?>"><input type="checkbox" name="roles[]" value="<?php echo esc_attr($role); ?>">
+                                        <?php echo esc_html($name); ?> <span class="count">(<?php echo $n; ?>)</span></label>
                                 <?php endforeach; ?>
                             </div>
                         </div>
@@ -129,6 +124,13 @@ class AUE_Admin {
                             <div class="aue-filter">
                                 <label><input type="checkbox" name="has_orders" value="1"> <?php esc_html_e('Only users who have placed at least one order', 'arams-user-exporter'); ?></label>
                             </div>
+                        <?php endif; ?>
+                        <?php if (!$selection) : ?>
+                            <p class="description"><?php printf(
+                                /* translators: %s: link to the Users screen */
+                                esc_html__('To pick users one by one, tick them on the %s screen and choose "Export to CSV" from Bulk actions.', 'arams-user-exporter'),
+                                '<a href="' . esc_url(admin_url('users.php')) . '">' . esc_html__('Users', 'arams-user-exporter') . '</a>'
+                            ); ?></p>
                         <?php endif; ?>
                     </div>
 

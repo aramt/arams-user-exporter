@@ -3,7 +3,7 @@
  * Plugin Name:       Aram's User Exporter
  * Plugin URI:        https://github.com/aramt/arams-user-exporter
  * Description:       Export WordPress / WooCommerce users to CSV. Pick which users (all, by role and date, or ticked on the Users screen) and which fields (account, billing, shipping, order stats, other user fields).
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            aramt
@@ -17,7 +17,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('AUE_VERSION', '1.0.1');
+define('AUE_VERSION', '1.0.2');
 define('AUE_FILE', __FILE__);
 define('AUE_DIR', plugin_dir_path(__FILE__));
 

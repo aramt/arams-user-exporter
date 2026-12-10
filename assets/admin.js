@@ -3,11 +3,11 @@
     if (!form) return;
     var t = window.aueAdmin.i18n;
 
-    // Show the filters only when "Users matching filters" is chosen.
+    // Hide the type and filter choices while "the users ticked on the Users screen" is chosen.
     var filters = form.querySelector('.aue-filters');
     function syncScope() {
         var scope = form.querySelector('input[name="scope"]:checked');
-        filters.hidden = !scope || scope.value !== 'filtered';
+        filters.hidden = !!scope && scope.value === 'selected';
     }
     form.querySelectorAll('input[name="scope"]').forEach(function (r) { r.addEventListener('change', syncScope); });
     syncScope();
