@@ -1,0 +1,18 @@
+.aue .aue-card { background: #fff; border: 1px solid #dcdcde; border-radius: 6px; padding: 4px 20px 16px; margin: 16px 0; max-width: 1100px; }
+.aue .aue-card h2 { margin: 16px 0 8px; }
+.aue .aue-scopes label { margin-right: 18px; }
+.aue .aue-filters { border-left: 3px solid #dcdcde; padding: 4px 0 4px 16px; margin: 8px 0 12px; }
+.aue .aue-filter { margin: 10px 0; }
+.aue .aue-filter .description { margin-left: 6px; }
+.aue .aue-roles, .aue .aue-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 16px; margin-top: 8px; }
+.aue .aue-fields--meta { max-height: 240px; overflow: auto; padding-right: 8px; }
+.aue .aue-roles .count { color: #8c8f94; }
+.aue .aue-inline { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.aue .aue-inline label strong { margin-right: 4px; }
+.aue .aue-group { border-top: 1px solid #f0f0f1; padding: 12px 0 4px; margin: 0; }
+.aue .aue-group legend { font-weight: 600; padding: 0; float: left; width: 100%; }
+.aue .aue-group legend a { font-weight: 400; margin-left: 10px; font-size: 12px; text-decoration: none; }
+.aue .aue-group .aue-fields { clear: both; padding-top: 4px; }
+.aue .aue-count { margin-left: 8px; font-weight: 600; }
+.aue #aue-preview-table table { max-width: 900px; }
+.aue .aue-submit .description { margin-left: 10px; }

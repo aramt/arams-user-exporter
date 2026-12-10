@@ -1,0 +1,56 @@
+# Aram's User Exporter
+
+A small WordPress plugin to export users to a CSV file. You pick which users and which fields. It works with or without WooCommerce. When WooCommerce is active, you also get billing and shipping addresses and order stats.
+
+## Features
+
+- **Pick the users**
+  - Everyone.
+  - Users matching filters: role(s), registration date range, name or email search, and "has placed at least one order" (WooCommerce).
+  - Users you tick on the normal **Users** screen. Choose **Export to CSV** from *Bulk actions*.
+- **Preview** shows how many users match, and the first 20, before you download.
+- **Pick the fields**, in groups, with All / None links:
+  - Account: ID, username, email, first and last name, display name, nickname, roles, registered date, website
+  - Billing and Shipping address fields (WooCommerce)
+  - Orders: order count, total spent, last order date (WooCommerce, works with HPOS)
+  - Other user fields: custom profile fields found on your site. WordPress and plugin internals are left out, and so is anything that looks secret (passwords, tokens, keys, sessions, carts, screen settings).
+- **Remembers** your last field choice.
+- **Excel-friendly CSV**:
+  - UTF-8 with a byte order mark, so accents show correctly.
+  - Cells that could run as spreadsheet formulas are escaped (CSV injection). Numbers and phone numbers are left alone.
+- **Handles large sites**: users are read in batches of 500 and streamed to the file.
+
+## Install
+
+1. Download `arams-user-exporter.zip` from the [latest release](https://github.com/aramt/arams-user-exporter/releases/latest).
+2. In WordPress, go to **Plugins → Add New → Upload Plugin**, choose the zip, and activate it.
+3. Go to **Users → Export to CSV**.
+
+Requires WordPress 6.0+ and PHP 7.4+.
+
+## Who can export
+
+Anyone with the `list_users` capability (administrators, and WooCommerce shop managers). To change that:
+
+```php
+add_filter('aue_capability', fn() => 'manage_options');
+```
+
+## Filters for developers
+
+| Filter | What it changes |
+| --- | --- |
+| `aue_capability` | Capability needed to export (default `list_users`) |
+| `aue_field_groups` | The field groups and fields offered |
+| `aue_other_meta_keys` | Which extra user meta keys appear under "Other user fields" |
+| `aue_field_value` | A single cell's value: `($value, WP_User $user, $field)` |
+| `aue_user_query_args` | The `WP_User_Query` arguments: `($args, $request)` |
+| `aue_filename` | The download's file name |
+
+## Privacy
+
+The CSV contains personal data. Store it somewhere safe, share it only with people who need it, and delete it when you're done.
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).
