@@ -52,6 +52,7 @@ class AUE_Exporter {
         $args       = self::query_args($request);
         $has_orders = ($request['scope'] ?? '') === 'filtered' && !empty($request['has_orders']) && AUE_Fields::has_woocommerce();
         $page       = 1;
+        $batch = (int) ($args['number'] ?? 0);
         do {
             $args['paged'] = $page++;
             $users = (new WP_User_Query($args))->get_results();
@@ -61,7 +62,7 @@ class AUE_Exporter {
                 if ($has_orders && wc_get_customer_order_count($user->ID) < 1) continue;
                 yield $user;
             }
-        } while (count($users) === self::BATCH);
+        } while ($batch > 0 && empty($args['offset']) && count($users) === $batch);
     }
 
     /** Field keys from the form, kept only if they're real fields, in the order shown on screen. */
