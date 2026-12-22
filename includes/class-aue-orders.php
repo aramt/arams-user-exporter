@@ -214,6 +214,7 @@ class AUE_Orders {
 
         $args = apply_filters('aue_order_query_args', $args, $request);
         $page = 1;
+        $batch = (int) ($args['limit'] ?? 0);
         do {
             $args['paged'] = $page++;
             $orders = wc_get_orders($args);
@@ -226,7 +227,7 @@ class AUE_Orders {
                 }
                 yield $order;
             }
-        } while (count($orders) === self::BATCH);
+        } while ($batch > 0 && empty($args['offset']) && count($orders) === $batch);
     }
 
     /* ---------- Screen ---------- */
